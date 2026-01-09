@@ -1,4 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Black Rose Travels - Luxury Himalayan Travel Agency
+
+A premium, award-worthy landing page for a luxury Himalayan travel agency built with Next.js, React, Tailwind CSS v4, and Framer Motion.
+
+## 🎯 Project Overview
+
+This is a mobile-first, luxury travel website showcasing curated Himalayan journeys. The design philosophy emphasizes:
+
+- **Editorial & Bold**: High-end travel aesthetic with large imagery and confident typography
+- **Exclusive & Curated**: Every section feels intentional and designed
+- **Cinematic**: Smooth, premium animations that respect user motion preferences
+- **Mobile-First**: Optimized for mobile devices, then enhanced for desktop
+
+## 🚀 Tech Stack
+
+- **Next.js 16** (App Router)
+- **React 19**
+- **Tailwind CSS v4**
+- **Framer Motion** (primary animation library)
+- **TypeScript**
+
+## 📋 Page Sections
+
+1. **Navbar** - Mobile-first sticky navbar with smooth transitions
+2. **Hero** - Full-screen video background with cinematic text animations
+3. **Tour Packages** - 3 featured tours with staggered animations
+4. **Car Rentals** - Premium fleet showcase with horizontal scroll (mobile)
+5. **Reviews** - Testimonial cards with floating design
+6. **Why Choose Us** - Feature grid with company stats
+7. **Footer** - Comprehensive footer with newsletter signup
+
+## 🎨 Design System
+
+### Color Palette
+
+- Charcoal: `#1a1a1a`
+- Deep Green: `#1e3a2f`
+- Forest: `#2d4a3e`
+- Sand: `#c9b99a`
+- Cream: `#f5f2ed`
+- Off White: `#faf9f7`
+
+### Typography
+
+- Display: Cormorant Garamond
+- Body: Inter
 
 ## Getting Started
 

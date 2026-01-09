@@ -1,26 +1,86 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Luxury color palette */
+  --color-charcoal: #1a1a1a;
+  --color-deep-green: #1e3a2f;
+  --color-forest: #2d4a3e;
+  --color-sand: #c9b99a;
+  --color-cream: #f5f2ed;
+  --color-off-white: #faf9f7;
+  --color-stone: #8a8578;
+  --color-muted-gold: #b8a88a;
+  
+  /* Typography */
+  --font-display: var(--font-cormorant);
+  --font-body: var(--font-inter);
+  
+  /* Animation */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-slow: 700ms;
+  --duration-medium: 500ms;
+  --duration-fast: 300ms;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-charcoal: var(--color-charcoal);
+  --color-deep-green: var(--color-deep-green);
+  --color-forest: var(--color-forest);
+  --color-sand: var(--color-sand);
+  --color-cream: var(--color-cream);
+  --color-off-white: var(--color-off-white);
+  --color-stone: var(--color-stone);
+  --color-muted-gold: var(--color-muted-gold);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-off-white);
+  color: var(--color-charcoal);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom scrollbar for luxury feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-stone);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-deep-green);
+}
+
+/* Selection color */
+::selection {
+  background: var(--color-deep-green);
+  color: var(--color-cream);
 }
