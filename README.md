@@ -1,4 +1,4 @@
-# Black Rose Travels - Luxury Himalayan Travel Agency
+# Akki Travels - Luxury Himalayan Travel Agency
 
 A premium, award-worthy landing page for a luxury Himalayan travel agency built with Next.js, React, Tailwind CSS v4, and Framer Motion.
 

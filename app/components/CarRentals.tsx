@@ -91,9 +91,20 @@ export default function CarRentals() {
     <section
       id="car-rentals"
       ref={sectionRef}
-      className="py-16 md:py-24 lg:py-32 px-4 md:px-8 lg:px-12 bg-cream"
+      className="py-16 md:py-20 lg:py-24 px-4 md:px-6 lg:px-8 bg-cream relative overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto">
+      {/* Decorative Background Elements */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-20 right-10 w-96 h-96 bg-sand/10 rounded-full blur-3xl" />
+        <div className="absolute bottom-20 left-10 w-80 h-80 bg-deep-green/5 rounded-full blur-3xl" />
+        <div className="absolute top-1/2 left-1/3 w-64 h-64 bg-muted-gold/8 rounded-full blur-2xl" />
+        {/* Subtle geometric pattern */}
+        <div className="absolute inset-0 opacity-[0.02]" style={{
+          backgroundImage: `radial-gradient(circle at 2px 2px, currentColor 1px, transparent 0)`,
+          backgroundSize: '32px 32px'
+        }} />
+      </div>
+      <div className="max-w-7xl mx-auto relative z-10">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -101,9 +112,14 @@ export default function CarRentals() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="text-center mb-12 md:mb-16"
         >
-          <p className="text-[var(--color-stone)] text-sm tracking-[0.3em] uppercase mb-3">
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] as const }}
+            className="text-stone text-sm tracking-[0.3em] uppercase mb-3"
+          >
             Premium Fleet
-          </p>
+          </motion.p>
           <h2 className="font-[family-name:var(--font-cormorant)] text-3xl md:text-4xl lg:text-5xl font-medium text-[var(--color-charcoal)] mb-4">
             Car Rentals
           </h2>
@@ -198,6 +214,7 @@ export default function CarRentals() {
             <motion.div
               key={vehicle.id}
               variants={itemVariants}
+              whileHover={{ y: -4, scale: 1.02, transition: { duration: 0.3 } }}
               className="group bg-white p-6 shadow-sm hover:shadow-md transition-shadow duration-300"
             >
               {/* Vehicle Image */}

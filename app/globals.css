@@ -84,3 +84,13 @@ body {
   background: var(--color-deep-green);
   color: var(--color-cream);
 }
+
+/* Hide scrollbar utility */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}

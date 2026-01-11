@@ -156,7 +156,7 @@ export default function WhyChooseUs() {
     <section
       id="about"
       ref={sectionRef}
-      className="py-16 md:py-24 lg:py-32 px-4 md:px-8 lg:px-12 bg-deep-green"
+      className="py-12 md:py-20 lg:py-24 px-4 md:px-6 lg:px-8 bg-deep-green"
     >
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
@@ -164,11 +164,16 @@ export default function WhyChooseUs() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="text-center mb-12 md:mb-16"
+          className="text-center mb-8 md:mb-16"
         >
-          <p className="text-[var(--color-sand)]/80 text-sm tracking-[0.3em] uppercase mb-3">
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] as const }}
+            className="text-[var(--color-sand)]/80 text-sm tracking-[0.3em] uppercase mb-3"
+          >
             Our Promise
-          </p>
+          </motion.p>
           <h2 className="font-[family-name:var(--font-cormorant)] text-3xl md:text-4xl lg:text-5xl font-medium text-white mb-4">
             Why Choose Us
           </h2>
@@ -183,23 +188,26 @@ export default function WhyChooseUs() {
           variants={containerVariants}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-8"
         >
           {features.map((feature, index) => (
             <motion.div
               key={index}
               variants={itemVariants}
-              className="group p-6 md:p-8 bg-white/5 backdrop-blur-sm border border-white/10 hover:bg-white/10 transition-colors duration-300"
+              whileHover={{ y: -4, scale: 1.02, transition: { duration: 0.3 } }}
+              className="group p-5 md:p-8 bg-white/5 backdrop-blur-sm border border-white/10 hover:bg-white/10 transition-colors duration-300"
             >
-              {/* Icon */}
-              <div className="w-12 h-12 flex items-center justify-center bg-[var(--color-sand)]/20 text-[var(--color-sand)] mb-5">
-                {feature.icon}
+              {/* Icon & Title - Horizontal on Mobile, Vertical on Desktop */}
+              <div className="flex md:flex-col items-center md:items-start gap-3 md:gap-0 mb-3">
+                <div className="w-10 h-10 md:w-12 md:h-12 flex-shrink-0 flex items-center justify-center bg-[var(--color-sand)]/20 text-[var(--color-sand)] md:mb-5">
+                  {feature.icon}
+                </div>
+                <h3 className="font-[family-name:var(--font-cormorant)] text-lg md:text-xl lg:text-2xl font-medium text-white">
+                  {feature.title}
+                </h3>
               </div>
 
-              {/* Content */}
-              <h3 className="font-[family-name:var(--font-cormorant)] text-xl md:text-2xl font-medium text-white mb-3">
-                {feature.title}
-              </h3>
+              {/* Description */}
               <p className="text-white/60 text-sm md:text-base leading-relaxed">
                 {feature.description}
               </p>
@@ -212,7 +220,7 @@ export default function WhyChooseUs() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-16 md:mt-20 pt-12 md:pt-16 border-t border-white/10"
+          className="mt-10 md:mt-20 pt-10 md:pt-16 border-t border-white/10"
         >
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 text-center">
             <div>

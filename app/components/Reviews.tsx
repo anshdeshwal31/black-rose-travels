@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
+import Link from "next/link";
 
 const reviews = [
   {
@@ -91,7 +92,7 @@ export default function Reviews() {
   return (
     <section
       ref={sectionRef}
-      className="py-16 md:py-24 lg:py-32 px-4 md:px-8 lg:px-12 bg-off-white overflow-hidden"
+      className="py-16 md:py-20 lg:py-24 px-4 md:px-6 lg:px-8 bg-off-white overflow-hidden"
     >
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
@@ -101,9 +102,14 @@ export default function Reviews() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="text-center mb-12 md:mb-16"
         >
-          <p className="text-[var(--color-stone)] text-sm tracking-[0.3em] uppercase mb-3">
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] as const }}
+            className="text-stone text-sm tracking-[0.3em] uppercase mb-3"
+          >
             Traveler Stories
-          </p>
+          </motion.p>
           <h2 className="font-[family-name:var(--font-cormorant)] text-3xl md:text-4xl lg:text-5xl font-medium text-[var(--color-charcoal)] mb-4">
             Voices of Our Journeys
           </h2>
@@ -112,31 +118,38 @@ export default function Reviews() {
           </p>
         </motion.div>
 
-        {/* Mobile: Swipeable Cards */}
-        <div className="md:hidden">
-          <div className="relative">
-            <AnimatePresence mode="wait">
+        {/* Mobile: Horizontal Scroll */}
+        <div className="md:hidden -mx-4">
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            animate={isInView ? "visible" : "hidden"}
+            className="flex gap-4 overflow-x-auto px-4 pb-4 snap-x snap-mandatory scrollbar-hide"
+            style={{ 
+              scrollbarWidth: 'none',
+              msOverflowStyle: 'none',
+              WebkitOverflowScrolling: 'touch'
+            }}
+          >
+            {reviews.map((review, index) => (
               <motion.div
-                key={activeIndex}
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -20 }}
-                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                className="relative"
+                key={review.id}
+                variants={itemVariants}
+                className="relative flex-shrink-0 w-[calc(100vw-2rem)] snap-center"
               >
                 {/* Accent Background */}
                 <div
-                  className={`absolute -top-4 -left-4 w-24 h-24 rounded-full ${reviews[activeIndex].accentColor} blur-2xl`}
+                  className={`absolute -top-4 -left-4 w-24 h-24 rounded-full ${review.accentColor} blur-2xl`}
                 />
                 <div
-                  className={`absolute -bottom-4 -right-4 w-32 h-32 rounded-full ${reviews[activeIndex].accentColor} blur-3xl`}
+                  className={`absolute -bottom-4 -right-4 w-32 h-32 rounded-full ${review.accentColor} blur-3xl`}
                 />
 
                 {/* Card */}
                 <div className="relative bg-white p-6 shadow-sm">
                   {/* Rating */}
                   <div className="flex gap-1 mb-4">
-                    {[...Array(5)].map((_, i) => (
+                    {[...Array(review.rating)].map((_, i) => (
                       <svg
                         key={i}
                         className="w-4 h-4 text-[var(--color-muted-gold)]"
@@ -150,43 +163,36 @@ export default function Reviews() {
 
                   {/* Quote */}
                   <p className="text-[var(--color-charcoal)] text-base leading-relaxed mb-6">
-                    &ldquo;{reviews[activeIndex].text}&rdquo;
+                    &ldquo;{review.text}&rdquo;
                   </p>
 
                   {/* Author */}
                   <div className="flex items-center gap-3">
                     <div className="w-12 h-12 bg-[var(--color-deep-green)] text-white flex items-center justify-center text-sm font-medium">
-                      {reviews[activeIndex].avatar}
+                      {review.avatar}
                     </div>
                     <div>
                       <p className="font-medium text-[var(--color-charcoal)]">
-                        {reviews[activeIndex].name}
+                        {review.name}
                       </p>
                       <p className="text-sm text-[var(--color-stone)]">
-                        {reviews[activeIndex].tour} •{" "}
-                        {reviews[activeIndex].date}
+                        {review.tour} • {review.date}
                       </p>
                     </div>
                   </div>
                 </div>
               </motion.div>
-            </AnimatePresence>
+            ))}
+          </motion.div>
 
-            {/* Pagination Dots */}
-            <div className="flex justify-center gap-2 mt-6">
-              {reviews.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => setActiveIndex(index)}
-                  className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                    index === activeIndex
-                      ? "w-6 bg-[var(--color-deep-green)]"
-                      : "bg-[var(--color-stone)]/30"
-                  }`}
-                  aria-label={`Go to review ${index + 1}`}
-                />
-              ))}
-            </div>
+          {/* Scroll Indicator */}
+          <div className="flex justify-center gap-1.5 mt-6">
+            {reviews.map((_, index) => (
+              <div
+                key={index}
+                className="w-1.5 h-1.5 rounded-full bg-[var(--color-stone)]/30"
+              />
+            ))}
           </div>
         </div>
 
@@ -208,6 +214,7 @@ export default function Reviews() {
               <motion.div
                 key={review.id}
                 variants={itemVariants}
+                whileHover={{ y: -4, scale: 1.02, transition: { duration: 0.3 } }}
                 className={`relative bg-white p-6 shadow-sm hover:shadow-md transition-shadow duration-300 ${
                   index === 2 ? "lg:col-span-1 lg:row-span-1" : ""
                 } ${index === 4 ? "col-span-2 lg:col-span-1" : ""}`}
@@ -256,6 +263,34 @@ export default function Reviews() {
               </motion.div>
             ))}
           </div>
+        </motion.div>
+
+        {/* View All Reviews Button */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.5, ease: [0.22, 1, 0.36, 1] as const }}
+          className="text-center mt-12 md:mt-16"
+        >
+          <Link
+            href="/reviews"
+            className="inline-flex items-center justify-center px-8 py-4 bg-deep-green text-white text-sm md:text-base font-medium tracking-wide hover:bg-forest transition-colors duration-300"
+          >
+            View All Reviews
+            <svg
+              className="ml-2 w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M17 8l4 4m0 0l-4 4m4-4H3"
+              />
+            </svg>
+          </Link>
         </motion.div>
       </div>
     </section>

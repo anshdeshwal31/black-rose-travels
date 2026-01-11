@@ -68,7 +68,7 @@ export default function TourPackages() {
     <section
       id="tours"
       ref={sectionRef}
-      className="py-16 md:py-24 lg:py-32 px-4 md:px-8 lg:px-12 bg-off-white"
+      className="py-16 md:py-20 lg:py-24 px-4 md:px-6 lg:px-8 bg-off-white"
     >
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
@@ -78,9 +78,14 @@ export default function TourPackages() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] as const }}
           className="text-center mb-12 md:mb-16"
         >
-          <p className="text-stone text-sm tracking-[0.3em] uppercase mb-3">
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] as const }}
+            className="text-stone text-sm tracking-[0.3em] uppercase mb-3"
+          >
             Curated Experiences
-          </p>
+          </motion.p>
           <h2 className="font-[family-name:var(--font-cormorant)] text-3xl md:text-4xl lg:text-5xl font-medium text-charcoal mb-4">
             Featured Journeys
           </h2>
@@ -98,11 +103,12 @@ export default function TourPackages() {
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
         >
           {tours.map((tour) => (
-            <motion.article
-              key={tour.id}
-              variants={itemVariants}
-              className="group relative overflow-hidden bg-cream h-[420px] md:h-[480px] lg:h-[520px]"
-            >
+            <Link key={tour.id} href={`/tours/${tour.slug}`}>
+              <motion.article
+                variants={itemVariants}
+                whileHover={{ y: -8, transition: { duration: 0.3 } }}
+                className="group relative overflow-hidden bg-cream h-[420px] md:h-[480px] lg:h-[520px] cursor-pointer"
+              >
               {/* Background Image */}
               <div className="absolute inset-0">
                 <Image
@@ -136,10 +142,7 @@ export default function TourPackages() {
                     From{" "}
                     <span className="text-lg md:text-xl">{tour.price}</span>
                   </span>
-                  <Link
-                    href={`/tours/${tour.slug}`}
-                    className="inline-flex items-center text-white text-sm tracking-wide group/link"
-                  >
+                  <span className="inline-flex items-center text-white text-sm tracking-wide group/link">
                     View Details
                     <svg
                       className="ml-2 w-4 h-4 transition-transform duration-300 group-hover/link:translate-x-1"
@@ -154,10 +157,11 @@ export default function TourPackages() {
                         d="M17 8l4 4m0 0l-4 4m4-4H3"
                       />
                     </svg>
-                  </Link>
+                  </span>
                 </div>
               </div>
             </motion.article>
+            </Link>
           ))}
         </motion.div>
 

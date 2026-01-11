@@ -69,24 +69,24 @@ export default function Footer() {
   return (
     <footer id="contact" className="bg-[var(--color-charcoal)] text-white">
       {/* Main Footer */}
-      <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-12 py-12 md:py-16 lg:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+      <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-12 py-10 md:py-16 lg:py-20">
+        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-12 gap-6 md:gap-8 lg:gap-8">
           {/* Brand Column */}
-          <div className="lg:col-span-4">
-            <Link href="/" className="inline-block mb-6">
+          <div className="col-span-2 lg:col-span-4">
+            <Link href="/" className="inline-block mb-4">
               <span className="font-[family-name:var(--font-cormorant)] text-2xl font-semibold tracking-tight">
-                Black Rose
+                Akki
               </span>
               <span className="font-[family-name:var(--font-cormorant)] text-2xl font-light ml-1 text-white/70">
                 Travels
               </span>
             </Link>
-            <p className="text-white/60 text-sm leading-relaxed mb-6 max-w-xs">
+            <p className="text-white/60 text-sm leading-relaxed mb-5 max-w-xs">
               Crafting luxury Himalayan journeys since 2018. Every adventure
               is thoughtfully designed, every moment intentional.
             </p>
             {/* Contact Info */}
-            <div className="space-y-3">
+            <div className="space-y-2.5">
               <a
                 href="tel:+919876543210"
                 className="flex items-center text-white/60 hover:text-white transition-colors text-sm"
@@ -153,10 +153,10 @@ export default function Footer() {
 
           {/* Links Columns */}
           <div className="lg:col-span-2">
-            <h4 className="font-medium text-sm tracking-wide uppercase mb-4">
+            <h4 className="font-medium text-sm tracking-wide uppercase mb-3">
               Destinations
             </h4>
-            <ul className="space-y-3">
+            <ul className="space-y-2">
               {footerLinks.destinations.map((link) => (
                 <li key={link.href}>
                   <Link
@@ -171,10 +171,10 @@ export default function Footer() {
           </div>
 
           <div className="lg:col-span-2">
-            <h4 className="font-medium text-sm tracking-wide uppercase mb-4">
+            <h4 className="font-medium text-sm tracking-wide uppercase mb-3">
               Company
             </h4>
-            <ul className="space-y-3">
+            <ul className="space-y-2">
               {footerLinks.company.map((link) => (
                 <li key={link.href}>
                   <Link
@@ -189,10 +189,10 @@ export default function Footer() {
           </div>
 
           <div className="lg:col-span-2">
-            <h4 className="font-medium text-sm tracking-wide uppercase mb-4">
+            <h4 className="font-medium text-sm tracking-wide uppercase mb-3">
               Support
             </h4>
-            <ul className="space-y-3">
+            <ul className="space-y-2">
               {footerLinks.support.map((link) => (
                 <li key={link.href}>
                   <Link
@@ -207,22 +207,22 @@ export default function Footer() {
           </div>
 
           {/* Newsletter */}
-          <div className="lg:col-span-2">
-            <h4 className="font-medium text-sm tracking-wide uppercase mb-4">
+          <div className="col-span-2 lg:col-span-2">
+            <h4 className="font-medium text-sm tracking-wide uppercase mb-3">
               Newsletter
             </h4>
-            <p className="text-white/60 text-sm mb-4">
+            <p className="text-white/60 text-sm mb-3">
               Travel inspiration delivered to your inbox.
             </p>
             <form className="space-y-3">
               <input
                 type="email"
                 placeholder="Your email"
-                className="w-full px-4 py-3 bg-white/5 border border-white/10 text-white text-sm placeholder:text-white/40 focus:outline-none focus:border-white/30 transition-colors"
+                className="w-full md:w-64 lg:w-80 px-4 py-3 bg-white/5 border border-white/10 text-white text-sm placeholder:text-white/40 focus:outline-none focus:border-white/30 transition-colors"
               />
               <button
                 type="submit"
-                className="w-full px-4 py-3 bg-[var(--color-sand)] text-[var(--color-charcoal)] text-sm font-medium hover:bg-[var(--color-muted-gold)] transition-colors"
+                className="w-full md:w-64 lg:w-80 px-4 py-3 bg-[var(--color-sand)] text-[var(--color-charcoal)] text-sm font-medium hover:bg-[var(--color-muted-gold)] transition-colors"
               >
                 Subscribe
               </button>
@@ -236,7 +236,7 @@ export default function Footer() {
         <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-12 py-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-white/40 text-sm">
-              © {new Date().getFullYear()} Black Rose Travels. All rights reserved.
+              © {new Date().getFullYear()} Akki Travels. All rights reserved.
             </p>
             {/* Social Links */}
             <div className="flex items-center gap-4">

@@ -40,7 +40,7 @@ export default function Hero() {
           playsInline
           preload="metadata"
           className="w-full h-full object-cover"
-          poster="/images/kashmir/pexels-shubhendu-singh-1278012-2439787.jpg"
+          poster="/images/landing/Screenshot 2026-01-10 155959.png"
         >
           <source src="/videos/landing/hero-section-video.mp4" type="video/mp4" />
         </video>

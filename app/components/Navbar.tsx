@@ -7,7 +7,7 @@ import Link from "next/link";
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/tours", label: "Tours" },
-  { href: "#car-rentals", label: "Car Rentals" },
+  { href: "/car-rentals", label: "Car Rentals" },
   { href: "#about", label: "About" },
   { href: "#contact", label: "Contact" },
 ];
@@ -53,14 +53,14 @@ export default function Navbar() {
             {/* Logo */}
             <Link href="/" className="flex items-center">
               <span
-                className={`font-[family-name:var(--font-cormorant)] text-xl md:text-2xl font-semibold tracking-tight transition-colors duration-300 ${
+                className={`font-[family-name:var(--font-cormorant)] text-xl md:text-3xl font-semibold tracking-tight transition-colors duration-300 ${
                   isScrolled ? "text-charcoal" : "text-white"
                 }`}
               >
-                Black Rose
+                Akki
               </span>
               <span
-                className={`font-[family-name:var(--font-cormorant)] text-xl md:text-2xl font-light ml-1 transition-colors duration-300 ${
+                className={`font-[family-name:var(--font-cormorant)] text-xl md:text-3xl font-light ml-1 transition-colors duration-300 ${
                   isScrolled ? "text-stone" : "text-white/70"
                 }`}
               >
@@ -74,7 +74,7 @@ export default function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`text-sm font-medium tracking-wide transition-colors duration-300 hover:opacity-70 ${
+                  className={`text-base font-medium tracking-wide transition-colors duration-300 hover:opacity-70 ${
                     isScrolled ? "text-charcoal" : "text-white"
                   }`}
                 >
@@ -83,7 +83,7 @@ export default function Navbar() {
               ))}
               <Link
                 href="#contact"
-                className={`px-5 py-2.5 text-sm font-medium tracking-wide transition-all duration-300 ${
+                className={`px-6 py-3 text-base font-medium tracking-wide transition-all duration-300 ${
                   isScrolled
                     ? "bg-deep-green text-white hover:bg-forest"
                     : "bg-white/10 text-white backdrop-blur-sm border border-white/20 hover:bg-white/20"
@@ -102,7 +102,7 @@ export default function Navbar() {
               <div className="flex flex-col justify-center items-center w-6 h-6">
                 <span
                   className={`block h-0.5 w-6 transition-all duration-300 ${
-                    isScrolled ? "bg-charcoal" : "bg-white"
+                    isMobileMenuOpen ? "bg-charcoal" : isScrolled ? "bg-charcoal" : "bg-white"
                   } ${
                     isMobileMenuOpen
                       ? "rotate-45 translate-y-1"
@@ -111,12 +111,12 @@ export default function Navbar() {
                 />
                 <span
                   className={`block h-0.5 w-6 transition-all duration-300 ${
-                    isScrolled ? "bg-charcoal" : "bg-white"
+                    isMobileMenuOpen ? "bg-charcoal" : isScrolled ? "bg-charcoal" : "bg-white"
                   } ${isMobileMenuOpen ? "opacity-0" : "opacity-100"}`}
                 />
                 <span
                   className={`block h-0.5 w-6 transition-all duration-300 ${
-                    isScrolled ? "bg-charcoal" : "bg-white"
+                    isMobileMenuOpen ? "bg-charcoal" : isScrolled ? "bg-charcoal" : "bg-white"
                   } ${
                     isMobileMenuOpen
                       ? "-rotate-45 -translate-y-1"

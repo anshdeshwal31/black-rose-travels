@@ -17,8 +17,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Black Rose Travels | Luxury Himalayan Journeys",
-  description: "Experience the majestic Himalayas with our curated luxury travel experiences. Discover Kashmir, Ladakh, Manali, and Spiti Valley with Black Rose Travels.",
+  title: "Akki Travels | Luxury Himalayan Journeys",
+  description: "Experience the majestic Himalayas with our curated luxury travel experiences. Discover Kashmir, Ladakh, Manali, and Spiti Valley with Akki Travels.",
   keywords: "Himalayan travel, luxury tours, Kashmir, Ladakh, Manali, Spiti Valley, India travel",
 };
 
