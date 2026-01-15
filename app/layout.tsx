@@ -30,7 +30,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body
-        className={`${cormorant.variable} ${inter.variable} antialiased`}
+        className={`${cormorant.variable} ${inter.variable} antialiased pb-20 md:pb-0`}
       >
         {children}
       </body>

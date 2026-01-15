@@ -96,7 +96,7 @@ export default function Footer() {
                 +91  8894491000
               </a>
               <a
-                href="mailto:aakieeadventures.com"
+                href="mailto:aakieeadventures@gmail.com"
                 className="flex items-center text-white/60 hover:text-white transition-colors text-sm lg:text-base"
               >
                 <svg
@@ -112,7 +112,7 @@ export default function Footer() {
                     d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"
                   />
                 </svg>
-                aakieeadventures.com
+                aakieeadventures@gmail.com
               </a>
               <p className="flex items-start text-white/60 text-sm lg:text-base">
                 <svg
@@ -184,6 +184,30 @@ export default function Footer() {
               ))}
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* Website Creator */}
+      <div className="bg-gradient-to-r from-sand/20 via-muted-gold/30 to-sand/20 border-t border-sand/30">
+        <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-12 py-5 md:py-4">
+          <p className="text-center text-white text-base sm:text-lg md:text-base font-medium leading-relaxed">
+            Website created by -{" "}
+            <a
+              href="https://wa.me/919627660757"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sand hover:text-muted-gold transition-colors text-base sm:text-lg md:text-lg duration-300 font-semibold underline decoration-sand/50 hover:decoration-muted-gold underline-offset-2 animate-pulse"
+            >
+              Ansh Deshwal
+            </a>
+            <span className="inline-block mx-1">|</span>
+            <a
+              href="tel:+919627660757"
+              className="whitespace-nowrap underline decoration-white/50 hover:decoration-white underline-offset-2 hover:text-sand transition-colors duration-300"
+            >
+              9627660757
+            </a>
+          </p>
         </div>
       </div>
     </footer>
