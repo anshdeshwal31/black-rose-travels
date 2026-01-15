@@ -10,14 +10,82 @@ import Footer from "../components/Footer";
 const allTours = [
   {
     id: 1,
+    name: "Shimla Manali Kasol",
+    tagline: "The Classic Himalayan Trail",
+    description:
+      "6 days through mountain paradise. Shimla, Manali, and Kasol adventures. The perfect introduction to the Himalayas.",
+    duration: "6 Days",
+    nights: "5 Nights",
+    image: "/images/manali/pexels-mithulvarshan-3276841.jpg",
+    slug: "shimla-manali-kasol",
+    highlights: ["Mall Road Shimla", "Solang Valley", "Kasol Cafes", "Parvati Valley"],
+    category: "popular",
+    difficulty: "Easy",
+  },
+  {
+    id: 2,
+    name: "Kasol Kheerganga Tosh",
+    tagline: "Into the Parvati Valley",
+    description:
+      "3 days in Parvati Valley. Trek to Kheerganga, explore Tosh village. Experience rejuvenating hot springs.",
+    duration: "3 Days",
+    nights: "2 Nights",
+    image: "/images/kasol/pexels-ajay-donga-1113836-2140513.jpg",
+    slug: "kasol-kheerganga-tosh",
+    highlights: ["Kheerganga Trek", "Hot Springs", "Tosh Village", "Riverside Camping"],
+    category: "trek",
+    difficulty: "Moderate",
+  },
+  {
+    id: 3,
+    name: "Spiti Valley Tour",
+    tagline: "The Cold Desert Kingdom",
+    description:
+      "7 days in the cold desert. Ancient villages, starlit nights, and mountain passes. Discover mystical Spiti Valley.",
+    duration: "7 Days",
+    nights: "6 Nights",
+    image: "/images/spiti/pexels-dtanpt-15804657.jpg",
+    slug: "spiti-valley-tour",
+    highlights: ["Key Monastery", "Chandratal Lake", "Hikkim Post Office", "Kunzum Pass"],
+    category: "adventure",
+    difficulty: "Challenging",
+  },
+  {
+    id: 4,
+    name: "Jibhi Tirthan Kasol Manali",
+    tagline: "Hidden Gems of Himachal",
+    description:
+      "6 days exploring offbeat Himachal. Jibhi, Tirthan Valley, Kasol, and Manali. Lesser-known treasures await.",
+    duration: "6 Days",
+    nights: "5 Nights",
+    image: "/images/himachal/pexels-simarphotos-24838509.jpg",
+    slug: "jibhi-tirthan-kasol-manali",
+    highlights: ["Jalori Pass Trek", "Serolsar Lake", "Tirthan River", "Chehni Kothi"],
+    category: "offbeat",
+    difficulty: "Easy",
+  },
+  {
+    id: 5,
+    name: "Manali Leh Expedition",
+    tagline: "Where Earth Meets Sky",
+    description:
+      "9 days across the highest motorable roads. Monasteries, lakes, and endless sky. Journey through dramatic mountain passes.",
+    duration: "9 Days",
+    nights: "8 Nights",
+    image: "/images/leh-ladakh/pexels-vijit-bagh-3435480-5414576.jpg",
+    slug: "manali-leh-expedition",
+    highlights: ["Khardung La Pass", "Pangong Lake", "Nubra Valley", "Ancient Monasteries"],
+    category: "adventure",
+    difficulty: "Moderate",
+  },
+  {
+    id: 6,
     name: "Kashmir Paradise",
     tagline: "The Valley of Eternal Spring",
     description:
-      "Experience the enchanting beauty of Kashmir with houseboat stays on Dal Lake, Mughal gardens, and the stunning meadows of Gulmarg and Pahalgam.",
-    duration: "6 Days",
-    nights: "5 Nights",
-    price: "₹35,000",
-    priceNote: "per person",
+      "5 days through the valley of eternal spring. Houseboats, gardens, and serenity. Experience enchanting Kashmir beauty.",
+    duration: "5 Days",
+    nights: "4 Nights",
     image: "/images/kashmir/pexels-shubhendu-singh-1278012-2439787.jpg",
     slug: "kashmir-paradise",
     highlights: ["Dal Lake Shikara", "Gulmarg Gondola", "Pahalgam Valley", "Mughal Gardens"],
@@ -25,115 +93,17 @@ const allTours = [
     difficulty: "Easy",
   },
   {
-    id: 2,
-    name: "Ladakh Expedition",
-    tagline: "Where Earth Meets Sky",
-    description:
-      "Journey across the highest motorable roads, ancient monasteries, and surreal landscapes from Manali to Leh through dramatic mountain passes.",
-    duration: "10 Days",
-    nights: "9 Nights",
-    price: "₹55,000",
-    priceNote: "per person",
-    image: "/images/leh-ladakh/pexels-vijit-bagh-3435480-5414576.jpg",
-    slug: "ladakh-expedition",
-    highlights: ["Khardung La Pass", "Pangong Lake", "Nubra Valley", "Ancient Monasteries"],
-    category: "adventure",
-    difficulty: "Moderate",
-  },
-  {
-    id: 3,
-    name: "Spiti Odyssey",
-    tagline: "The Cold Desert Kingdom",
-    description:
-      "Discover the mystical Spiti Valley with its ancient monasteries, fossil villages, and the mesmerizing Chandratal Lake under starlit skies.",
-    duration: "8 Days",
-    nights: "7 Nights",
-    price: "₹45,000",
-    priceNote: "per person",
-    image: "/images/spiti/pexels-dtanpt-15804657.jpg",
-    slug: "spiti-odyssey",
-    highlights: ["Key Monastery", "Chandratal Lake", "Hikkim Post Office", "Kunzum Pass"],
-    category: "adventure",
-    difficulty: "Challenging",
-  },
-  {
-    id: 4,
-    name: "Shimla Manali Kasol",
-    tagline: "The Classic Himalayan Trail",
-    description:
-      "The perfect introduction to the Himalayas covering colonial Shimla, adventurous Manali, and bohemian Kasol in one scenic journey.",
-    duration: "7 Days",
-    nights: "6 Nights",
-    price: "₹28,000",
-    priceNote: "per person",
-    image: "/images/himachal/pexels-simarphotos-25753265.jpg",
-    slug: "shimla-manali-kasol",
-    highlights: ["Mall Road Shimla", "Solang Valley", "Kasol Cafes", "Parvati Valley"],
-    category: "popular",
-    difficulty: "Easy",
-  },
-  {
-    id: 5,
-    name: "Kasol Kheerganga Trek",
-    tagline: "Into the Parvati Valley",
-    description:
-      "A short escape into the magical Parvati Valley featuring the rejuvenating hot springs of Kheerganga and the hippie haven of Kasol.",
-    duration: "4 Days",
-    nights: "3 Nights",
-    price: "₹15,000",
-    priceNote: "per person",
-    image: "/images/kasol/pexels-ajay-donga-1113836-2140513.jpg",
-    slug: "kasol-kheerganga",
-    highlights: ["Kheerganga Trek", "Hot Springs", "Tosh Village", "Riverside Camping"],
-    category: "trek",
-    difficulty: "Moderate",
-  },
-  {
-    id: 6,
-    name: "Jibhi Tirthan Escape",
-    tagline: "Hidden Gems of Himachal",
-    description:
-      "Explore the lesser-known treasures of Himachal - from the fairy-tale village of Jibhi to the pristine Tirthan Valley and Kasol.",
-    duration: "7 Days",
-    nights: "6 Nights",
-    price: "₹32,000",
-    priceNote: "per person",
-    image: "/images/himachal/pexels-janikbutz-5366526.jpg",
-    slug: "jibhi-tirthan-escape",
-    highlights: ["Jalori Pass Trek", "Serolsar Lake", "Tirthan River", "Chehni Kothi"],
-    category: "offbeat",
-    difficulty: "Easy",
-  },
-  {
     id: 7,
-    name: "Dharamshala Dalhousie",
-    tagline: "Spiritual Mountains & Colonial Charm",
+    name: "Amritsar Dharamshala Circuit",
+    tagline: "Spiritual Mountains & Culture",
     description:
-      "From the Tibetan spirituality of McLeodganj to the colonial elegance of Dalhousie and the mini Switzerland of Khajjiar.",
-    duration: "6 Days",
-    nights: "5 Nights",
-    price: "₹26,000",
-    priceNote: "per person",
-    image: "/images/himachal/pexels-wanderinglenses-15196861.jpg",
-    slug: "dharamshala-dalhousie",
-    highlights: ["Dalai Lama Temple", "Khajjiar Meadows", "Bir Billing", "Bhagsunag Falls"],
-    category: "spiritual",
-    difficulty: "Easy",
-  },
-  {
-    id: 8,
-    name: "Manali Adventure",
-    tagline: "Gateway to High Passes",
-    description:
-      "Experience the thrill of Manali with snow activities in Solang Valley, ancient temples, and the engineering marvel of Atal Tunnel.",
+      "5 days exploring Punjab and Himachal. Golden Temple, Dharamshala, Khajjiar, Dalhousie, Bir. Spirituality meets mountains.",
     duration: "5 Days",
     nights: "4 Nights",
-    price: "₹22,000",
-    priceNote: "per person",
-    image: "/images/manali/pexels-mithulvarshan-3276841.jpg",
-    slug: "manali-adventure",
-    highlights: ["Solang Valley", "Atal Tunnel", "Old Manali", "Hadimba Temple"],
-    category: "popular",
+    image: "/images/himachal/pexels-simarphotos-27775799.jpg",
+    slug: "amritsar-dharamshala-circuit",
+    highlights: ["Golden Temple", "Dalai Lama Temple", "Khajjiar Meadows", "Bir Billing"],
+    category: "spiritual",
     difficulty: "Easy",
   },
 ];
@@ -329,16 +299,8 @@ export default function ToursPage() {
                       ))}
                     </div>
 
-                    {/* Price & CTA */}
-                    <div className="flex items-center justify-between pt-4 border-t border-stone/10">
-                      <div>
-                        <span className="text-charcoal font-medium text-lg">
-                          {tour.price}
-                        </span>
-                        <span className="text-stone text-xs ml-1">
-                          {tour.priceNote}
-                        </span>
-                      </div>
+                    {/* CTA */}
+                    <div className="flex items-center justify-end pt-4 border-t border-stone/10">
                       <Link
                         href={`/tours/${tour.slug}`}
                         className="inline-flex items-center text-deep-green text-sm font-medium tracking-wide group/link hover:text-forest transition-colors"

@@ -16,8 +16,6 @@ const vehicleData: Record<string, any> = {
     description: "The Maruti Swift Dzire is the perfect companion for couples and small families exploring the scenic mountain roads. Known for its fuel efficiency, compact design, and comfortable interiors, it navigates the winding Himalayan roads with ease while keeping your journey economical.",
     capacity: "4 Passengers",
     luggage: "2 Large Bags",
-    pricePerDay: "₹2,500",
-    pricePerKm: "₹12",
     minKmPerDay: "250 km",
     image: "/images/car rentals/swift dzire.png",
     transmission: "Manual",
@@ -48,8 +46,6 @@ const vehicleData: Record<string, any> = {
     description: "The Toyota Etios is renowned for its legendary reliability and spacious interiors. With a robust diesel engine and excellent ground clearance, it handles mountain terrains effortlessly while providing a comfortable ride for you and your family.",
     capacity: "4 Passengers",
     luggage: "3 Large Bags",
-    pricePerDay: "₹2,800",
-    pricePerKm: "₹14",
     minKmPerDay: "250 km",
     image: "/images/car rentals/etios.png",
     transmission: "Manual",
@@ -80,8 +76,6 @@ const vehicleData: Record<string, any> = {
     description: "The Maruti Ertiga strikes the perfect balance between space, comfort, and fuel efficiency. With seating for six, it's ideal for families who want to explore the mountains together without compromising on comfort or budget.",
     capacity: "6 Passengers",
     luggage: "3 Large Bags",
-    pricePerDay: "₹3,500",
-    pricePerKm: "₹16",
     minKmPerDay: "250 km",
     image: "/images/car rentals/ertiga.png",
     transmission: "Manual",
@@ -112,8 +106,6 @@ const vehicleData: Record<string, any> = {
     description: "The Toyota Innova is the legendary workhorse of Indian highways. With its powerful diesel engine, exceptional reliability, and high ground clearance, it's built to conquer the challenging mountain roads while keeping you comfortable throughout your Himalayan expedition.",
     capacity: "6 Passengers",
     luggage: "4 Large Bags",
-    pricePerDay: "₹4,500",
-    pricePerKm: "₹18",
     minKmPerDay: "250 km",
     image: "/images/car rentals/innova.png",
     transmission: "Manual",
@@ -144,8 +136,6 @@ const vehicleData: Record<string, any> = {
     description: "The Innova Crysta represents the pinnacle of MUV luxury. With captain seats, superior suspension, automatic transmission, and premium interiors, it transforms your mountain journey into a first-class experience. Perfect for discerning travelers who refuse to compromise on comfort.",
     capacity: "6 Passengers",
     luggage: "4 Large Bags",
-    pricePerDay: "₹5,500",
-    pricePerKm: "₹22",
     minKmPerDay: "250 km",
     image: "/images/car rentals/innova crysta.png",
     transmission: "Automatic",
@@ -177,8 +167,6 @@ const vehicleData: Record<string, any> = {
     description: "The Tempo Traveller is the ultimate choice for group travel. With pushback seats, ample standing room, and generous luggage space, it's designed for extended mountain journeys with friends, family, or corporate teams. Travel together, create memories together.",
     capacity: "12-17 Passengers",
     luggage: "15+ Bags",
-    pricePerDay: "₹7,500",
-    pricePerKm: "₹28",
     minKmPerDay: "250 km",
     image: "/images/car rentals/tempo traveller.png",
     transmission: "Manual",
@@ -210,7 +198,19 @@ const allVehicles = Object.keys(vehicleData);
 
 export default function VehicleDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = use(params);
-  const vehicle = vehicleData[resolvedParams.slug];
+  
+  // Map numeric IDs from the listing page to actual slugs
+  const idToSlugMap: Record<string, string> = {
+    "1": "swift-dzire",
+    "2": "toyota-etios",
+    "3": "toyota-innova",
+    "4": "innova-crysta",
+    "5": "maruti-ertiga",
+    "6": "tempo-traveller",
+  };
+  
+  const slug = idToSlugMap[resolvedParams.slug] || resolvedParams.slug;
+  const vehicle = vehicleData[slug];
 
   const heroRef = useRef(null);
   const detailsRef = useRef(null);
@@ -243,9 +243,9 @@ export default function VehicleDetailPage({ params }: { params: Promise<{ slug: 
 
   // Get other vehicles for recommendations
   const otherVehicles = allVehicles
-    .filter(slug => slug !== resolvedParams.slug)
+    .filter(vehicleSlug => vehicleSlug !== slug)
     .slice(0, 3)
-    .map(slug => ({ slug, ...vehicleData[slug] }));
+    .map(vehicleSlug => ({ slug: vehicleSlug, ...vehicleData[vehicleSlug] }));
 
   return (
     <main className="min-h-screen bg-off-white">
@@ -496,28 +496,7 @@ export default function VehicleDetailPage({ params }: { params: Promise<{ slug: 
             transition={{ duration: 0.6, delay: 0.2 }}
             className="bg-white p-8 md:p-10 shadow-sm"
           >
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-              <div className="text-center p-6 bg-off-white">
-                <p className="text-stone text-sm mb-2">Per Day Rate</p>
-                <p className="font-[family-name:var(--font-cormorant)] text-3xl md:text-4xl font-semibold text-charcoal">
-                  {vehicle.pricePerDay}
-                </p>
-              </div>
-              <div className="text-center p-6 bg-off-white">
-                <p className="text-stone text-sm mb-2">Per Km Rate</p>
-                <p className="font-[family-name:var(--font-cormorant)] text-3xl md:text-4xl font-semibold text-charcoal">
-                  {vehicle.pricePerKm}
-                </p>
-              </div>
-              <div className="text-center p-6 bg-off-white">
-                <p className="text-stone text-sm mb-2">Min. Km/Day</p>
-                <p className="font-[family-name:var(--font-cormorant)] text-3xl md:text-4xl font-semibold text-charcoal">
-                  {vehicle.minKmPerDay}
-                </p>
-              </div>
-            </div>
-
-            <div className="border-t border-stone/10 pt-6 mb-8">
+            <div className="mb-8">
               <h3 className="font-medium text-charcoal mb-4">What&apos;s Included:</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-stone">
                 <div className="flex items-center gap-2">
@@ -568,10 +547,10 @@ export default function VehicleDetailPage({ params }: { params: Promise<{ slug: 
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                 </svg>
-                Book Now
+                Call Now
               </a>
               <a
-                href="https://wa.me/919876543210"
+                href="https://wa.me/918894491000"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 bg-transparent border border-deep-green text-deep-green font-medium hover:bg-deep-green/5 transition-colors duration-300"
@@ -621,8 +600,7 @@ export default function VehicleDetailPage({ params }: { params: Promise<{ slug: 
                         {v.name}
                       </h3>
                       <p className="text-stone text-sm">{v.type}</p>
-                      <div className="flex items-center justify-between mt-3 pt-3 border-t border-cream">
-                        <span className="text-charcoal font-semibold">{v.pricePerDay}<span className="text-stone text-sm font-normal">/day</span></span>
+                      <div className="flex items-center justify-end mt-3 pt-3 border-t border-cream">
                         <span className="text-deep-green text-sm group-hover:translate-x-1 transition-transform">
                           View →
                         </span>

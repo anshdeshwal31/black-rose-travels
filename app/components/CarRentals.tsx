@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 
 const vehicles = [
   {
@@ -10,7 +11,6 @@ const vehicles = [
     name: "Swift Dzire",
     type: "Sedan",
     capacity: "4 Passengers",
-    pricePerDay: "₹2,500",
     image: "/images/car rentals/swift dzire.png",
     features: ["AC", "Music System", "Comfortable Seats"],
   },
@@ -19,7 +19,6 @@ const vehicles = [
     name: "Toyota Etios",
     type: "Sedan",
     capacity: "4 Passengers",
-    pricePerDay: "₹2,800",
     image: "/images/car rentals/etios.png",
     features: ["AC", "Spacious Boot", "Fuel Efficient"],
   },
@@ -28,7 +27,6 @@ const vehicles = [
     name: "Toyota Innova",
     type: "MUV",
     capacity: "6 Passengers",
-    pricePerDay: "₹4,500",
     image: "/images/car rentals/innova.png",
     features: ["AC", "Spacious", "Premium Comfort"],
   },
@@ -37,7 +35,6 @@ const vehicles = [
     name: "Innova Crysta",
     type: "Premium MUV",
     capacity: "6 Passengers",
-    pricePerDay: "₹5,500",
     image: "/images/car rentals/innova crysta.png",
     features: ["AC", "Luxury Interior", "Captain Seats"],
   },
@@ -46,7 +43,6 @@ const vehicles = [
     name: "Maruti Ertiga",
     type: "MUV",
     capacity: "6 Passengers",
-    pricePerDay: "₹3,500",
     image: "/images/car rentals/ertiga.png",
     features: ["AC", "Fuel Efficient", "Family Friendly"],
   },
@@ -55,7 +51,6 @@ const vehicles = [
     name: "Tempo Traveller",
     type: "Van",
     capacity: "12-17 Passengers",
-    pricePerDay: "₹7,500",
     image: "/images/car rentals/tempo traveller.png",
     features: ["AC", "Pushback Seats", "Group Travel"],
   },
@@ -139,11 +134,11 @@ export default function CarRentals() {
             style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           >
             {vehicles.map((vehicle) => (
-              <motion.div
-                key={vehicle.id}
-                variants={itemVariants}
-                className="flex-shrink-0 w-[280px] snap-start bg-white p-5 shadow-sm"
-              >
+              <Link key={vehicle.id} href={`/car-rentals/${vehicle.id}`} className="flex-shrink-0 w-[85vw] snap-center">
+                <motion.div
+                  variants={itemVariants}
+                  className="bg-white p-5 shadow-sm h-full"
+                >
                 {/* Vehicle Image */}
                 <div className="relative h-36 mb-4 flex items-center justify-center">
                   <Image
@@ -183,22 +178,15 @@ export default function CarRentals() {
                     ))}
                   </div>
 
-                  {/* Price */}
-                  <div className="flex items-center justify-between pt-3 border-t border-[var(--color-cream)]">
-                    <div>
-                      <span className="text-[var(--color-charcoal)] font-semibold text-lg">
-                        {vehicle.pricePerDay}
-                      </span>
-                      <span className="text-[var(--color-stone)] text-sm">
-                        /day
-                      </span>
-                    </div>
+                  {/* CTA */}
+                  <div className="flex items-center justify-end pt-3 border-t border-[var(--color-cream)]">
                     <button className="text-[var(--color-deep-green)] text-sm font-medium">
-                      Book Now
+                      Call Now
                     </button>
                   </div>
                 </div>
               </motion.div>
+              </Link>
             ))}
           </motion.div>
         </div>
@@ -211,12 +199,12 @@ export default function CarRentals() {
           className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
           {vehicles.map((vehicle) => (
-            <motion.div
-              key={vehicle.id}
-              variants={itemVariants}
-              whileHover={{ y: -4, scale: 1.02, transition: { duration: 0.3 } }}
-              className="group bg-white p-6 shadow-sm hover:shadow-md transition-shadow duration-300"
-            >
+            <Link key={vehicle.id} href={`/car-rentals/${vehicle.id}`}>
+              <motion.div
+                variants={itemVariants}
+                whileHover={{ y: -4, scale: 1.02, transition: { duration: 0.3 } }}
+                className="group bg-white p-6 shadow-sm hover:shadow-md transition-shadow duration-300 h-full cursor-pointer"
+              >
               {/* Vehicle Image */}
               <div className="relative h-40 mb-5 flex items-center justify-center overflow-hidden">
                 <Image
@@ -256,23 +244,44 @@ export default function CarRentals() {
                   ))}
                 </div>
 
-                {/* Price & CTA */}
-                <div className="flex items-center justify-between pt-4 border-t border-[var(--color-cream)]">
-                  <div>
-                    <span className="text-[var(--color-charcoal)] font-semibold text-xl">
-                      {vehicle.pricePerDay}
-                    </span>
-                    <span className="text-[var(--color-stone)] text-sm">
-                      /day
-                    </span>
-                  </div>
+                {/* CTA */}
+                <div className="flex items-center justify-end pt-4 border-t border-[var(--color-cream)]">
                   <button className="px-5 py-2 bg-[var(--color-deep-green)] text-white text-sm font-medium hover:bg-[var(--color-forest)] transition-colors duration-300">
-                    Book Now
+                    Call Now
                   </button>
                 </div>
               </div>
             </motion.div>
+            </Link>
           ))}
+        </motion.div>
+
+        {/* View All Rentals Button */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.4, ease: [0.22, 1, 0.36, 1] as const }}
+          className="mt-12 text-center"
+        >
+          <Link
+            href="/car-rentals"
+            className="inline-flex items-center justify-center px-8 py-4 bg-deep-green text-white text-sm md:text-base font-medium tracking-wide hover:bg-forest transition-colors duration-300"
+          >
+            View All Rentals
+            <svg
+              className="ml-2 w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M17 8l4 4m0 0l-4 4m4-4H3"
+              />
+            </svg>
+          </Link>
         </motion.div>
       </div>
     </section>

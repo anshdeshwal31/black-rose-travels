@@ -17,8 +17,6 @@ const vehicles = [
     description: "The perfect companion for couples and small families exploring the mountain roads with style and efficiency.",
     capacity: "4 Passengers",
     luggage: "2 Large Bags",
-    pricePerDay: "₹2,500",
-    pricePerKm: "₹12",
     image: "/images/car rentals/swift dzire.png",
     features: ["AC", "Music System", "Comfortable Seats", "Fuel Efficient"],
     category: "sedan",
@@ -34,8 +32,6 @@ const vehicles = [
     description: "A trusted sedan known for its reliability and spacious interiors, ideal for comfortable journeys through the Himalayas.",
     capacity: "4 Passengers",
     luggage: "3 Large Bags",
-    pricePerDay: "₹2,800",
-    pricePerKm: "₹14",
     image: "/images/car rentals/etios.png",
     features: ["AC", "Spacious Boot", "Fuel Efficient", "Comfortable Ride"],
     category: "sedan",
@@ -51,8 +47,6 @@ const vehicles = [
     description: "The ideal choice for families seeking comfort and space without compromising on fuel efficiency during mountain adventures.",
     capacity: "6 Passengers",
     luggage: "3 Large Bags",
-    pricePerDay: "₹3,500",
-    pricePerKm: "₹16",
     image: "/images/car rentals/ertiga.png",
     features: ["AC", "Fuel Efficient", "Family Friendly", "Spacious Interiors"],
     category: "muv",
@@ -68,8 +62,6 @@ const vehicles = [
     description: "The legendary workhorse of Indian highways, offering unmatched reliability and comfort for your Himalayan expeditions.",
     capacity: "6 Passengers",
     luggage: "4 Large Bags",
-    pricePerDay: "₹4,500",
-    pricePerKm: "₹18",
     image: "/images/car rentals/innova.png",
     features: ["AC", "Spacious", "Premium Comfort", "High Ground Clearance"],
     category: "muv",
@@ -85,8 +77,6 @@ const vehicles = [
     description: "Experience premium luxury with captain seats, superior suspension, and elegant interiors for the most discerning travelers.",
     capacity: "6 Passengers",
     luggage: "4 Large Bags",
-    pricePerDay: "₹5,500",
-    pricePerKm: "₹22",
     image: "/images/car rentals/innova crysta.png",
     features: ["AC", "Luxury Interior", "Captain Seats", "Premium Sound System"],
     category: "premium",
@@ -102,8 +92,6 @@ const vehicles = [
     description: "The ultimate choice for group travel with pushback seats, ample luggage space, and comfort for extended mountain journeys.",
     capacity: "12-17 Passengers",
     luggage: "15+ Bags",
-    pricePerDay: "₹7,500",
-    pricePerKm: "₹28",
     image: "/images/car rentals/tempo traveller.png",
     features: ["AC", "Pushback Seats", "Group Travel", "Music System", "Charging Points"],
     category: "van",
@@ -137,7 +125,7 @@ const itemVariants = {
     y: 0,
     transition: {
       duration: 0.5,
-      ease: [0.22, 1, 0.36, 1],
+      ease: [0.22, 1, 0.36, 1] as const,
     },
   },
 };
@@ -293,14 +281,8 @@ export default function CarRentalsPage() {
                           ))}
                         </div>
 
-                        {/* Price & CTA */}
-                        <div className="flex items-center justify-between pt-4 border-t border-cream">
-                          <div>
-                            <span className="text-charcoal font-semibold text-xl">
-                              {vehicle.pricePerDay}
-                            </span>
-                            <span className="text-stone text-sm">/day</span>
-                          </div>
+                        {/* CTA */}
+                        <div className="flex items-center justify-end pt-4 border-t border-cream">
                           <span className="text-deep-green text-sm font-medium group-hover:translate-x-1 transition-transform duration-300 flex items-center gap-1">
                             View Details
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -417,7 +399,7 @@ export default function CarRentalsPage() {
               Call Us Now
             </a>
             <a
-              href="https://wa.me/919876543210"
+              href="https://wa.me/918894491000"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-transparent border border-white/30 text-white font-medium hover:bg-white/10 transition-colors duration-300"

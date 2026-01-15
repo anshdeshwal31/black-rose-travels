@@ -8,33 +8,66 @@ import Link from "next/link";
 const tours = [
   {
     id: 1,
+    name: "Shimla Manali Kasol",
+    description:
+      "6 days through mountain paradise. Shimla, Manali, and Kasol adventures.",
+    duration: "6 Days",
+    image: "/images/manali/pexels-mithulvarshan-3276841.jpg",
+    slug: "shimla-manali-kasol",
+  },
+  {
+    id: 2,
+    name: "Kasol Kheerganga Tosh",
+    description:
+      "3 days in Parvati Valley. Trek to Kheerganga, explore Tosh village.",
+    duration: "3 Days",
+    image: "/images/kasol/pexels-ajay-donga-1113836-2140513.jpg",
+    slug: "kasol-kheerganga-tosh",
+  },
+  {
+    id: 3,
+    name: "Spiti Valley Tour",
+    description:
+      "7 days in the cold desert. Ancient villages, starlit nights, and mountain passes.",
+    duration: "7 Days",
+    image: "/images/spiti/pexels-dtanpt-15804657.jpg",
+    slug: "spiti-valley-tour",
+  },
+  {
+    id: 4,
+    name: "Jibhi Tirthan Kasol Manali",
+    description:
+      "6 days exploring offbeat Himachal. Jibhi, Tirthan Valley, Kasol, and Manali.",
+    duration: "6 Days",
+    image: "/images/himachal/pexels-simarphotos-24838509.jpg",
+    slug: "jibhi-tirthan-kasol-manali",
+  },
+  {
+    id: 5,
+    name: "Manali Leh Expedition",
+    description:
+      "9 days across the highest motorable roads. Monasteries, lakes, and endless sky.",
+    duration: "9 Days",
+    image: "/images/leh-ladakh/pexels-vijit-bagh-3435480-5414576.jpg",
+    slug: "manali-leh-expedition",
+  },
+  {
+    id: 6,
     name: "Kashmir Paradise",
     description:
-      "7 days through the valley of eternal spring. Houseboats, gardens, and serenity.",
-    duration: "7 Days",
-    price: "₹45,000",
+      "5 days through the valley of eternal spring. Houseboats, gardens, and serenity.",
+    duration: "5 Days",
     image: "/images/kashmir/pexels-shubhendu-singh-1278012-2439787.jpg",
     slug: "kashmir-paradise",
   },
   {
-    id: 2,
-    name: "Ladakh Expedition",
+    id: 7,
+    name: "Amritsar Dharamshala Circuit",
     description:
-      "10 days across the highest motorable roads. Monasteries, lakes, and endless sky.",
-    duration: "10 Days",
-    price: "₹65,000",
-    image: "/images/leh-ladakh/pexels-vijit-bagh-3435480-5414576.jpg",
-    slug: "ladakh-expedition",
-  },
-  {
-    id: 3,
-    name: "Spiti Odyssey",
-    description:
-      "8 days in the cold desert. Ancient villages, starlit nights, and mountain passes.",
-    duration: "8 Days",
-    price: "₹55,000",
-    image: "/images/spiti/pexels-dtanpt-15804657.jpg",
-    slug: "spiti-odyssey",
+      "5 days exploring Punjab and Himachal. Golden Temple, Dharamshala, Khajjiar, Dalhousie, Bir.",
+    duration: "5 Days",
+    image: "/images/himachal/pexels-simarphotos-27775799.jpg",
+    slug: "amritsar-dharamshala-circuit",
   },
 ];
 
@@ -102,7 +135,7 @@ export default function TourPackages() {
           animate={isInView ? "visible" : "hidden"}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
         >
-          {tours.map((tour) => (
+          {tours.slice(0, 3).map((tour) => (
             <Link key={tour.id} href={`/tours/${tour.slug}`}>
               <motion.article
                 variants={itemVariants}
@@ -137,11 +170,7 @@ export default function TourPackages() {
                   {tour.description}
                 </p>
 
-                <div className="flex items-center justify-between">
-                  <span className="text-white font-medium">
-                    From{" "}
-                    <span className="text-lg md:text-xl">{tour.price}</span>
-                  </span>
+                <div className="flex items-center justify-end">
                   <span className="inline-flex items-center text-white text-sm tracking-wide group/link">
                     View Details
                     <svg

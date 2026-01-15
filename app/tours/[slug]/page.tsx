@@ -18,8 +18,6 @@ const tourData: Record<string, any> = {
     nights: "5 Nights",
     groupSize: "2-12 People",
     difficulty: "Easy",
-    price: "₹35,000",
-    priceNote: "per person (twin sharing)",
     heroImage: "/images/kashmir/pexels-shubhendu-singh-1278012-2439787.jpg",
     gallery: [
       "/images/kashmir/pexels-qaarif-11065148.jpg",
@@ -155,8 +153,6 @@ const tourData: Record<string, any> = {
     nights: "9 Nights",
     groupSize: "2-10 People",
     difficulty: "Moderate",
-    price: "₹55,000",
-    priceNote: "per person (twin sharing)",
     heroImage: "/images/leh-ladakh/pexels-vijit-bagh-3435480-5414576.jpg",
     gallery: [
       "/images/leh-ladakh/pexels-tkirkgoz-14557594.jpg",
@@ -337,8 +333,6 @@ const tourData: Record<string, any> = {
     nights: "7 Nights",
     groupSize: "2-10 People",
     difficulty: "Challenging",
-    price: "₹45,000",
-    priceNote: "per person (twin sharing)",
     heroImage: "/images/spiti/pexels-dtanpt-15804657.jpg",
     gallery: [
       "/images/spiti/pexels-nikhlesh-tyagi-1610382-14095829.jpg",
@@ -498,8 +492,6 @@ const tourData: Record<string, any> = {
     nights: "6 Nights",
     groupSize: "2-15 People",
     difficulty: "Easy",
-    price: "₹28,000",
-    priceNote: "per person (twin sharing)",
     heroImage: "/images/himachal/pexels-simarphotos-25753265.jpg",
     gallery: [
       "/images/shimla/pexels-ankiyay-2528431.jpg",
@@ -645,8 +637,6 @@ const tourData: Record<string, any> = {
     nights: "3 Nights",
     groupSize: "2-15 People",
     difficulty: "Moderate",
-    price: "₹15,000",
-    priceNote: "per person (twin sharing)",
     heroImage: "/images/kasol/pexels-ajay-donga-1113836-2140513.jpg",
     gallery: [
       "/images/himachal/pexels-simarphotos-27775799.jpg",
@@ -755,8 +745,6 @@ const tourData: Record<string, any> = {
     nights: "6 Nights",
     groupSize: "2-12 People",
     difficulty: "Easy",
-    price: "₹32,000",
-    priceNote: "per person (twin sharing)",
     heroImage: "/images/himachal/pexels-janikbutz-5366526.jpg",
     gallery: [
       "/images/himachal/pexels-wanderinglenses-15196861.jpg",
@@ -900,8 +888,6 @@ const tourData: Record<string, any> = {
     nights: "5 Nights",
     groupSize: "2-15 People",
     difficulty: "Easy",
-    price: "₹26,000",
-    priceNote: "per person (twin sharing)",
     heroImage: "/images/himachal/pexels-wanderinglenses-15196861.jpg",
     gallery: [
       "/images/himachal/pexels-yogendras31-13979460.jpg",
@@ -1034,8 +1020,6 @@ const tourData: Record<string, any> = {
     nights: "4 Nights",
     groupSize: "2-15 People",
     difficulty: "Easy",
-    price: "₹22,000",
-    priceNote: "per person (twin sharing)",
     heroImage: "/images/manali/pexels-mithulvarshan-3276841.jpg",
     gallery: [
       "/images/himachal/pexels-simarphotos-25753265.jpg",
@@ -1156,27 +1140,35 @@ const similarTours = [
     slug: "shimla-manali-kasol",
     image: "/images/himachal/pexels-simarphotos-25753265.jpg",
     duration: "7 Days",
-    price: "₹28,000",
   },
   {
     name: "Jibhi Tirthan Escape",
     slug: "jibhi-tirthan-escape",
     image: "/images/himachal/pexels-janikbutz-5366526.jpg",
     duration: "7 Days",
-    price: "₹32,000",
   },
   {
     name: "Manali Adventure",
     slug: "manali-adventure",
     image: "/images/manali/pexels-mithulvarshan-3276841.jpg",
     duration: "5 Days",
-    price: "₹22,000",
   },
 ];
 
 export default function TourDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params);
-  const tour = tourData[slug];
+  
+  // Map slugs from the listing page to the actual data slugs
+  const slugMap: Record<string, string> = {
+    "manali-leh-expedition": "ladakh-expedition",
+    "spiti-valley-tour": "spiti-odyssey",
+    "kasol-kheerganga-tosh": "kasol-kheerganga",
+    "jibhi-tirthan-kasol-manali": "jibhi-tirthan-escape",
+    "amritsar-dharamshala-circuit": "dharamshala-dalhousie",
+  };
+  
+  const dataSlug = slugMap[slug] || slug;
+  const tour = tourData[dataSlug];
 
   if (!tour) {
     return (
@@ -1350,14 +1342,6 @@ export default function TourDetailPage({ params }: { params: Promise<{ slug: str
               className="lg:col-span-1"
             >
               <div className="bg-cream p-6 md:p-8 sticky top-24">
-                <div className="mb-6">
-                  <p className="text-stone text-sm mb-2">Starting from</p>
-                  <p className="font-[family-name:var(--font-cormorant)] text-4xl font-medium text-charcoal mb-1">
-                    {tour.price}
-                  </p>
-                  <p className="text-stone text-sm">{tour.priceNote}</p>
-                </div>
-
                 <div className="space-y-3 mb-6 pb-6 border-b border-stone/20">
                   <div className="flex justify-between text-sm">
                     <span className="text-stone">Duration</span>
@@ -1377,15 +1361,9 @@ export default function TourDetailPage({ params }: { params: Promise<{ slug: str
                   </div>
                 </div>
 
-                <Link
-                  href="/#contact"
-                  className="block w-full px-6 py-4 bg-deep-green text-white text-center text-sm font-medium tracking-wide hover:bg-forest transition-colors duration-300 mb-3"
-                >
-                  Book This Tour
-                </Link>
                 <a
                   href="tel:+918894491000"
-                  className="block w-full px-6 py-4 border border-deep-green text-deep-green text-center text-sm font-medium tracking-wide hover:bg-deep-green hover:text-white transition-colors duration-300"
+                  className="block w-full px-6 py-4 bg-deep-green text-white text-center text-sm font-medium tracking-wide hover:bg-forest transition-colors duration-300"
                 >
                   Call Us Now
                 </a>
@@ -1583,8 +1561,7 @@ export default function TourDetailPage({ params }: { params: Promise<{ slug: str
                     </h3>
                   </div>
                 </div>
-                <div className="p-4 flex justify-between items-center">
-                  <span className="text-charcoal font-medium">{similarTour.price}</span>
+                <div className="p-4 flex justify-end items-center">
                   <span className="text-deep-green text-sm font-medium group-hover:translate-x-1 transition-transform">
                     View Details →
                   </span>

@@ -4,25 +4,14 @@ import Link from "next/link";
 
 const footerLinks = {
   destinations: [
-    { label: "Kashmir", href: "/tours/kashmir" },
-    { label: "Ladakh", href: "/tours/ladakh" },
-    { label: "Spiti Valley", href: "/tours/spiti" },
-    { label: "Manali", href: "/tours/manali" },
-    { label: "Shimla", href: "/tours/shimla" },
+    { label: "Kashmir", href: "/tours" },
+    { label: "Ladakh", href: "/tours" },
+    { label: "Spiti Valley", href: "/tours" },
+    { label: "Manali", href: "/tours" },
+    { label: "Shimla", href: "/tours" },
   ],
   company: [
     { label: "About Us", href: "/about" },
-    { label: "Our Team", href: "/team" },
-    { label: "Careers", href: "/careers" },
-    { label: "Blog", href: "/blog" },
-    { label: "Press", href: "/press" },
-  ],
-  support: [
-    { label: "Contact Us", href: "/contact" },
-    { label: "FAQs", href: "/faqs" },
-    { label: "Travel Insurance", href: "/insurance" },
-    { label: "Terms & Conditions", href: "/terms" },
-    { label: "Privacy Policy", href: "/privacy" },
   ],
 };
 
@@ -70,26 +59,26 @@ export default function Footer() {
     <footer id="contact" className="bg-[var(--color-charcoal)] text-white">
       {/* Main Footer */}
       <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-12 py-10 md:py-16 lg:py-20">
-        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-12 gap-6 md:gap-8 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
           {/* Brand Column */}
-          <div className="col-span-2 lg:col-span-4">
+          <div className="lg:col-span-2">
             <Link href="/" className="inline-block mb-4">
-              <span className="font-[family-name:var(--font-cormorant)] text-2xl font-semibold tracking-tight">
-                Akki
+              <span className="font-[family-name:var(--font-cormorant)] text-2xl lg:text-3xl font-semibold tracking-tight">
+                Aakiee 
               </span>
-              <span className="font-[family-name:var(--font-cormorant)] text-2xl font-light ml-1 text-white/70">
+              <span className="font-[family-name:var(--font-cormorant)] text-2xl lg:text-3xl font-light ml-1 text-white/70">
                 Travels
               </span>
             </Link>
-            <p className="text-white/60 text-sm leading-relaxed mb-5 max-w-xs">
+            <p className="text-white/60 text-sm lg:text-base leading-relaxed mb-5 max-w-md">
               Crafting luxury Himalayan journeys since 2018. Every adventure
               is thoughtfully designed, every moment intentional.
             </p>
             {/* Contact Info */}
             <div className="space-y-2.5">
               <a
-                href="tel:+919876543210"
-                className="flex items-center text-white/60 hover:text-white transition-colors text-sm"
+                href="tel:+918894491000"
+                className="flex items-center text-white/60 hover:text-white transition-colors text-sm lg:text-base"
               >
                 <svg
                   className="w-4 h-4 mr-3"
@@ -104,11 +93,11 @@ export default function Footer() {
                     d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"
                   />
                 </svg>
-                +91 98765 43210
+                +91  8894491000
               </a>
               <a
-                href="mailto:hello@blackrosetravels.com"
-                className="flex items-center text-white/60 hover:text-white transition-colors text-sm"
+                href="mailto:aakieeadventures.com"
+                className="flex items-center text-white/60 hover:text-white transition-colors text-sm lg:text-base"
               >
                 <svg
                   className="w-4 h-4 mr-3"
@@ -123,9 +112,9 @@ export default function Footer() {
                     d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"
                   />
                 </svg>
-                hello@blackrosetravels.com
+                aakieeadventures.com
               </a>
-              <p className="flex items-start text-white/60 text-sm">
+              <p className="flex items-start text-white/60 text-sm lg:text-base">
                 <svg
                   className="w-4 h-4 mr-3 mt-0.5 flex-shrink-0"
                   fill="none"
@@ -152,8 +141,8 @@ export default function Footer() {
           </div>
 
           {/* Links Columns */}
-          <div className="lg:col-span-2">
-            <h4 className="font-medium text-sm tracking-wide uppercase mb-3">
+          <div>
+            <h4 className="font-medium text-sm lg:text-base tracking-wide uppercase mb-3">
               Destinations
             </h4>
             <ul className="space-y-2">
@@ -161,72 +150,13 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-white/60 text-sm hover:text-white transition-colors"
+                    className="text-white/60 text-sm lg:text-base hover:text-white transition-colors"
                   >
                     {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
-
-          <div className="lg:col-span-2">
-            <h4 className="font-medium text-sm tracking-wide uppercase mb-3">
-              Company
-            </h4>
-            <ul className="space-y-2">
-              {footerLinks.company.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-white/60 text-sm hover:text-white transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="lg:col-span-2">
-            <h4 className="font-medium text-sm tracking-wide uppercase mb-3">
-              Support
-            </h4>
-            <ul className="space-y-2">
-              {footerLinks.support.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-white/60 text-sm hover:text-white transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Newsletter */}
-          <div className="col-span-2 lg:col-span-2">
-            <h4 className="font-medium text-sm tracking-wide uppercase mb-3">
-              Newsletter
-            </h4>
-            <p className="text-white/60 text-sm mb-3">
-              Travel inspiration delivered to your inbox.
-            </p>
-            <form className="space-y-3">
-              <input
-                type="email"
-                placeholder="Your email"
-                className="w-full md:w-64 lg:w-80 px-4 py-3 bg-white/5 border border-white/10 text-white text-sm placeholder:text-white/40 focus:outline-none focus:border-white/30 transition-colors"
-              />
-              <button
-                type="submit"
-                className="w-full md:w-64 lg:w-80 px-4 py-3 bg-[var(--color-sand)] text-[var(--color-charcoal)] text-sm font-medium hover:bg-[var(--color-muted-gold)] transition-colors"
-              >
-                Subscribe
-              </button>
-            </form>
           </div>
         </div>
       </div>
@@ -235,8 +165,8 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-12 py-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-white/40 text-sm">
-              © {new Date().getFullYear()} Akki Travels. All rights reserved.
+            <p className="text-white/40 text-sm lg:text-base">
+              © {new Date().getFullYear()} Aakiee Travels. All rights reserved.
             </p>
             {/* Social Links */}
             <div className="flex items-center gap-4">
